@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actividad 1 · Análisis semiótico · + fuentes visibles</title>
+    <!-- Tailwind CSS y jsPDF -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f4f7fb; }
+        .card { background: white; border-radius: 1.5rem; box-shadow: 0 8px 20px rgba(0,0,0,0.02); border: 1px solid #eef2f6; }
+        .question-title { font-weight: 600; color: #1f2b3a; font-size: 0.95rem; margin-bottom: 0.5rem; }
+        .option-grid { display: flex; flex-direction: column; gap: 0.3rem; }
+        .radio-label, .checkbox-label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: #2c3e50; cursor: pointer; }
+        .block-badge { background: #eaeef3; color: #1e3a5f; padding: 0.2rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; display: inline-block; margin-bottom: 1rem; }
+        .img-desc { background: #f9fbfd; border-left: 4px solid #d97706; padding: 0.75rem 1rem; border-radius: 0.75rem; font-size: 0.9rem; color: #334155; margin-bottom: 1.5rem; }
+        .btn-action { background: #1e3a5f; transition: background 0.2s; }
+        .btn-action:hover { background: #143048; }
+        .btn-pdf { background: #0f5c4b; }
+        .btn-pdf:hover { background: #0a4639; }
+        .fuente-link { color: #d97706; text-decoration: underline; font-weight: 500; word-break: break-all; }
+    </style>
+</head>
+<body class="p-4 md:p-6">
+
+<div class="max-w-3xl mx-auto">
+    <!-- Encabezado -->
+    <div class="mb-6 text-center">
+      <h1 class="text-2xl md:text-3xl font-bold text-slate-800">🧩 Actividad 1 · Semana 4 · Framework de Análisis Semiótico</h1>
+      <p class="text-sm text-slate-500 mt-1 max-w-xl mx-auto">Imágenes comerciales generadas por IA </p>
+    </div>
+
+    <!-- BLOQUE 0 – Datos generales -->
+    <div class="card p-5 mb-6">
+        <div class="block-badge">📋 Bloque 0 · Datos generales</div>
+        <div class="grid gap-4">
+            <div><label class="question-title">1. Nombre y apellido</label><input type="text" id="nombre" placeholder="Ej. Lucía Mendoza" class="w-full border border-gray-200 rounded-xl p-2.5 text-sm focus:ring-2 focus:ring-amber-200 outline-none"></div>
+            <div><label class="question-title">2. Código de estudiante</label><input type="text" id="codigo" placeholder="Ej. U12345678" class="w-full border border-gray-200 rounded-xl p-2.5 text-sm focus:ring-2 focus:ring-amber-200 outline-none"></div>
+            <div><label class="question-title">3. Grupo / sección</label><input type="text" id="grupo" placeholder="Ej. 5B - Diseño" class="w-full border border-gray-200 rounded-xl p-2.5 text-sm focus:ring-2 focus:ring-amber-200 outline-none"></div>
+        </div>
+    </div>
+
+    <!-- IMAGEN 1 – STARBUCKS con fuente -->
+    <div class="card p-5 mb-6">
+        <div class="block-badge">☕ Imagen 1 · Starbucks “concept store” chibi 3D</div>
+        <div class="img-desc text-sm">
+            <span class="font-semibold">Descripción:</span> Una extravagante representación 3D ilustra una cafetería Starbucks de varias plantas con forma de taza de café gigante, con una pajita verde que emerge de la tapa, ambientada en un encantador entorno urbano en miniatura. Personajes estilizados se representan tanto en el interior, como baristas y clientes, como en el exterior, en la acera, lo que realza la detallada escena urbana con farolas y edificios.<br>
+            <span class="font-semibold mt-1 inline-block">🔗 Fuente:</span> <a href="https://x.com/dotey/status/1995190286775881780/photo/1" target="_blank" class="fuente-link">x.com/dotey/status/1995190286775881780/photo/1</a>
+        </div>
+        <img src="Escena caprichosa de cafetería Starbucks en miniatura.jfif" width="805" height="1200" alt=""/>
+        <!-- 4. Público etario -->
+        <div class="mb-5">
+            <div class="question-title">4. ¿Qué grupo etario parece ser el público principal de esta imagen?</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img1_publico" value="8-13"> Niños/as y preadolescentes (8–13 años)</label>
+                <label class="radio-label"><input type="radio" name="img1_publico" value="14-25"> Jóvenes (14–25 años)</label>
+                <label class="radio-label"><input type="radio" name="img1_publico" value="26-35"> Adultos jóvenes (26–35 años)</label>
+                <label class="radio-label"><input type="radio" name="img1_publico" value="35+"> Adultos +35 años</label>
+            </div>
+        </div>
+
+        <!-- 5. Rasgo visual (checkboxes) -->
+        <div class="mb-5">
+            <div class="question-title">5. ¿Qué rasgo de estilo visual sostiene mejor tu elección anterior? (puedes marcar varios)</div>
+            <div class="option-grid">
+                <label class="checkbox-label"><input type="checkbox" name="img1_rasgo" value="chibi"> Estilo chibi / toy-like</label>
+                <label class="checkbox-label"><input type="checkbox" name="img1_rasgo" value="urbano"> Entorno urbano en miniatura</label>
+                <label class="checkbox-label"><input type="checkbox" name="img1_rasgo" value="iluminacion"> Iluminación suave, “relajante”</label>
+                <label class="checkbox-label"><input type="checkbox" name="img1_rasgo" value="taza"> Forma de taza gigante como edificio</label>
+            </div>
+        </div>
+
+        <!-- 6. Signo de marca -->
+        <div class="mb-5">
+            <div class="question-title">6. ¿Cuál de estos elementos funciona más claramente como signo de marca?</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img1_signo_marca" value="taza"> Taza gigante con tapa</label>
+                <label class="radio-label"><input type="radio" name="img1_signo_marca" value="pajita"> Pajita verde</label>
+                <label class="radio-label"><input type="radio" name="img1_signo_marca" value="personajes"> Personajes chibi</label>
+                <label class="radio-label"><input type="radio" name="img1_signo_marca" value="farolas"> Farolas y edificios del entorno</label>
+            </div>
+        </div>
+
+        <!-- 7. Paleta cromática -->
+        <div class="mb-5">
+            <div class="question-title">7. ¿Cómo describirías la paleta cromática dominante?</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img1_paleta" value="verde_blanco"> Verde + blanco + tonos cálidos</label>
+                <label class="radio-label"><input type="radio" name="img1_paleta" value="azules"> Azules fríos predominantes</label>
+                <label class="radio-label"><input type="radio" name="img1_paleta" value="neutros"> Colores neutros casi monocromos</label>
+                <label class="radio-label"><input type="radio" name="img1_paleta" value="saturacion"> Saturación extrema sin color dominante</label>
+            </div>
+        </div>
+
+        <!-- 8. Mensaje de marca -->
+        <div class="mb-5">
+            <div class="question-title">8. ¿Qué mensaje de marca se sugiere con la ciudad miniatura y la cafetería-taza?</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img1_mensaje" value="mundo_propio"> “Starbucks como mundo propio / universo de experiencia”</label>
+                <label class="radio-label"><input type="radio" name="img1_mensaje" value="trabajo"> “Starbucks como lugar de trabajo y productividad”</label>
+                <label class="radio-label"><input type="radio" name="img1_mensaje" value="lujo"> “Starbucks como lujo exclusivo”</label>
+                <label class="radio-label"><input type="radio" name="img1_mensaje" value="tradicional"> “Starbucks como marca tradicional y seria”</label>
+            </div>
+        </div>
+
+        <!-- 9. Coherencia -->
+        <div class="mb-5">
+            <div class="question-title">9. El estilo chibi, taza gigante y escena urbana miniatura se perciben:</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img1_coherencia" value="muy"> Muy coherentes con Starbucks</label>
+                <label class="radio-label"><input type="radio" name="img1_coherencia" value="media"> Medianamente coherentes</label>
+                <label class="radio-label"><input type="radio" name="img1_coherencia" value="poco"> Poco coherentes</label>
+                <label class="radio-label"><input type="radio" name="img1_coherencia" value="nada"> Nada coherentes</label>
+            </div>
+        </div>
+
+        <!-- 10. Mejora -->
+        <div class="mb-2">
+            <div class="question-title">10. ¿Qué cambio mejoraría la eficacia publicitaria?</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img1_mejora" value="logo"> Aumentar protagonismo del logo / vaso estándar</label>
+                <label class="radio-label"><input type="radio" name="img1_mejora" value="reducir"> Reducir detalles del entorno</label>
+                <label class="radio-label"><input type="radio" name="img1_mejora" value="texto"> Añadir texto breve (claim) dentro de la escena</label>
+                <label class="radio-label"><input type="radio" name="img1_mejora" value="mantener"> Mantenerla tal como está</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMAGEN 2 – PIZZA HUT con fuente -->
+    <div class="card p-5 mb-6">
+        <div class="block-badge">🍕 Imagen 2 · Pizza Hut “pepperoni slice landing pad” espacio</div>
+        <div class="img-desc text-sm">
+            <span class="font-semibold">Descripción:</span> Una representación 3D sumamente detallada muestra a astronautas en miniatura trabajando meticulosamente en una colosal porción de pizza de pepperoni, con un fondo de un espacio oscuro y estrellado con planetas distantes. Un rústico letrero de Pizza Hut destaca, añadiendo un toque humorístico y surrealista al dorado y rocoso terreno celestial.<br>
+            <span class="font-semibold mt-1 inline-block">🔗 Fuente:</span> <a href="https://x.com/YaseenK7212/status/1999836271829483573/photo/1" target="_blank" class="fuente-link">x.com/YaseenK7212/status/1999836271829483573/photo/1</a>
+        </div>
+		<img src="Pitza hut.jpg" width="670" height="1200" alt=""/>	  <!-- 11. Público -->
+        <div class="mb-5">
+            <div class="question-title">11. ¿Qué tipo de público se imagina más atraído por esta pieza?</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img2_publico" value="geek"> Fans de ciencia ficción y cultura geek</label>
+                <label class="radio-label"><input type="radio" name="img2_publico" value="familias"> Familias con niños</label>
+                <label class="radio-label"><input type="radio" name="img2_publico" value="ejecutivos"> Ejecutivos y profesionales</label>
+                <label class="radio-label"><input type="radio" name="img2_publico" value="adulto_mayor"> Público adulto mayor</label>
+            </div>
+        </div>
+
+        <!-- 12. Elemento que refuerza (checkboxes) -->
+        <div class="mb-5">
+            <div class="question-title">12. ¿Qué elemento refuerza más esa elección? (puedes marcar varios)</div>
+            <div class="option-grid">
+                <label class="checkbox-label"><input type="checkbox" name="img2_refuerzo" value="astronautas"> Astronautas en miniatura</label>
+                <label class="checkbox-label"><input type="checkbox" name="img2_refuerzo" value="espacio"> Fondo de espacio profundo y planetas</label>
+                <label class="checkbox-label"><input type="checkbox" name="img2_refuerzo" value="macro"> Macro detalle de la pizza y el pepperoni</label>
+                <label class="checkbox-label"><input type="checkbox" name="img2_refuerzo" value="letrero"> Letrero rústico de Pizza Hut</label>
+            </div>
+        </div>
+
+        <!-- 13. Porción de pizza como signo -->
+        <div class="mb-5">
+            <div class="question-title">13. La porción de pizza usada como “pista de aterrizaje” funciona principalmente como:</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img2_signo" value="iconico"> Signo icónico (literal y reconocible)</label>
+                <label class="radio-label"><input type="radio" name="img2_signo" value="simbolico"> Signo simbólico (aventura/épica más que comida)</label>
+                <label class="radio-label"><input type="radio" name="img2_signo" value="ambas"> Ambas cosas a la vez</label>
+                <label class="radio-label"><input type="radio" name="img2_signo" value="ninguna"> Ninguna de las anteriores</label>
+            </div>
+        </div>
+
+        <!-- 14. Espacio + ciencia ficción sugiere -->
+        <div class="mb-5">
+            <div class="question-title">14. El uso de espacio y ciencia ficción con una marca de pizza sugiere:</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img2_sugiere" value="innovacion"> Innovación y fantasía</label>
+                <label class="radio-label"><input type="radio" name="img2_sugiere" value="tradicion"> Tradición y nostalgia</label>
+                <label class="radio-label"><input type="radio" name="img2_sugiere" value="exclusividad"> Exclusividad y lujo</label>
+                <label class="radio-label"><input type="radio" name="img2_sugiere" value="neutral"> Neutralidad, sin aporte de sentido</label>
+            </div>
+        </div>
+
+        <!-- 15. Relato de marca -->
+        <div class="mb-5">
+            <div class="question-title">15. ¿Qué relato de marca se construye con astronautas trabajando sobre la pizza?</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img2_relato" value="mision"> “La pizza como misión épica y aventura”</label>
+                <label class="radio-label"><input type="radio" name="img2_relato" value="tecnico"> “La pizza como producto técnico y funcional”</label>
+                <label class="radio-label"><input type="radio" name="img2_relato" value="lujo"> “La pizza como objeto de lujo”</label>
+                <label class="radio-label"><input type="radio" name="img2_relato" value="cotidiano"> “La pizza como elemento cotidiano sin magia”</label>
+            </div>
+        </div>
+
+        <!-- 16. Coherencia con identidad Pizza Hut -->
+        <div class="mb-5">
+            <div class="question-title">16. En relación con la identidad reconocible de Pizza Hut, esta imagen te parece:</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img2_coherencia" value="muy_alineada"> Muy alineada (se reconoce marca y estilo)</label>
+                <label class="radio-label"><input type="radio" name="img2_coherencia" value="solo_logo"> Alineada solo por el logo/nombre</label>
+                <label class="radio-label"><input type="radio" name="img2_coherencia" value="poco"> Poco alineada (parece otra marca)</label>
+                <label class="radio-label"><input type="radio" name="img2_coherencia" value="nada"> Nada alineada</label>
+            </div>
+        </div>
+
+        <!-- 17. Mejora -->
+        <div class="mb-2">
+            <div class="question-title">17. Para reforzar la claridad del mensaje y la marca, sería más útil:</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img2_mejora" value="logo_visible"> Hacer más visible el logo y packaging real</label>
+                <label class="radio-label"><input type="radio" name="img2_mejora" value="disminuir"> Disminuir dramatismo espacial, escena cotidiana</label>
+                <label class="radio-label"><input type="radio" name="img2_mejora" value="mas_narrativa"> Añadir otros planetas con pizzas (más fantasía)</label>
+                <label class="radio-label"><input type="radio" name="img2_mejora" value="simplificar"> Reducir detalles macro, hacer la escena más simple</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMAGEN 3 – MCDONALD'S con fuente -->
+    <div class="card p-5 mb-6">
+        <div class="block-badge">🍔 Imagen 3 · McDonald’s mesa–post de Instagram (top view)</div>
+        <div class="img-desc text-sm">
+            <span class="font-semibold">Descripción:</span> Una fotografía cenital plana captura a cuatro personas reunidas alrededor de una mesa roja vibrante, disfrutando de una selección de comida rápida de McDonald's, que incluye hamburguesas, papas fritas y nuggets. Toda la escena está enmarcada creativamente dentro de una plantilla blanca para publicación en redes sociales, con un perfil de McDonald's e íconos interactivos, que simulan un momento interactivo compartido en línea.<br>
+            <span class="font-semibold mt-1 inline-block">🔗 Fuente:</span> <a href="https://x.com/Arminn_Ai/status/2006439339312476487/photo/1" target="_blank" class="fuente-link">x.com/Arminn_Ai/status/2006439339312476487/photo/1</a>
+        </div>
+		<img src="McDonald’s mesa–post.jfif" width="896" height="1200" alt=""/>	  <!-- 18. Público redes -->
+        <div class="mb-5">
+            <div class="question-title">18. ¿Qué perfil de usuario de redes sociales se refleja mejor?</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img3_publico" value="jovenes_instagram"> Personas jóvenes que comparten momentos de comida en Instagram</label>
+                <label class="radio-label"><input type="radio" name="img3_publico" value="no_redes"> Usuarios que casi no usan redes sociales</label>
+                <label class="radio-label"><input type="radio" name="img3_publico" value="infantil"> Público infantil sin acceso a redes</label>
+                <label class="radio-label"><input type="radio" name="img3_publico" value="mayores"> Personas mayores de 60 años</label>
+            </div>
+        </div>
+
+        <!-- 19. Aspecto visual que refuerza (checkboxes) -->
+        <div class="mb-5">
+            <div class="question-title">19. ¿Qué aspecto visual refuerza más la conexión con redes sociales? (puedes marcar varios)</div>
+            <div class="option-grid">
+                <label class="checkbox-label"><input type="checkbox" name="img3_refuerzo" value="franja"> Franja superior con foto de perfil y usuario verificado</label>
+                <label class="checkbox-label"><input type="checkbox" name="img3_refuerzo" value="iconos"> Íconos de corazón, comentario, compartir y guardar</label>
+                <label class="checkbox-label"><input type="checkbox" name="img3_refuerzo" value="formato"> El formato de la mesa como “post”</label>
+                <label class="checkbox-label"><input type="checkbox" name="img3_refuerzo" value="negativo"> El uso de espacio negativo alrededor del conjunto</label>
+            </div>
+        </div>
+
+        <!-- 20. Mesa como interfaz -->
+        <div class="mb-5">
+            <div class="question-title">20. El diseño de la mesa como interfaz de Instagram funciona principalmente como:</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img3_interfaz" value="metamedio"> Marco metavisual / metamedio (imagen dentro de otra)</label>
+                <label class="radio-label"><input type="radio" name="img3_interfaz" value="decoracion"> Decoración sin relación con el mensaje</label>
+                <label class="radio-label"><input type="radio" name="img3_interfaz" value="confuso"> Elemento confuso que distrae del producto</label>
+                <label class="radio-label"><input type="radio" name="img3_interfaz" value="ns"> No sabría decir</label>
+            </div>
+        </div>
+
+        <!-- 21. Claridad de marca -->
+        <div class="mb-5">
+            <div class="question-title">21. ¿Cómo evaluarías la claridad con que se reconoce la marca McDonald’s?</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img3_claridad" value="muy_clara"> Muy clara (logo, colores, comida reconocible)</label>
+                <label class="radio-label"><input type="radio" name="img3_claridad" value="clara_secundaria"> Clara, pero secundaria frente a la idea de “post”</label>
+                <label class="radio-label"><input type="radio" name="img3_claridad" value="poco_clara"> Poco clara, se reconoce más Instagram que la marca</label>
+                <label class="radio-label"><input type="radio" name="img3_claridad" value="nada"> Nada clara</label>
+            </div>
+        </div>
+
+        <!-- 22. Idea central sobre McDonald’s -->
+        <div class="mb-5">
+            <div class="question-title">22. ¿Qué idea central se comunica sobre McDonald’s en esta composición?</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img3_idea" value="compartida"> “McDonald’s como experiencia compartida y posteable”</label>
+                <label class="radio-label"><input type="radio" name="img3_idea" value="individual"> “McDonald’s como comida individual y rápida”</label>
+                <label class="radio-label"><input type="radio" name="img3_idea" value="silenciosa"> “McDonald’s como marca silenciosa, sin interacción social”</label>
+                <label class="radio-label"><input type="radio" name="img3_idea" value="lujo"> “McDonald’s como producto de lujo”</label>
+            </div>
+        </div>
+
+        <!-- 23. Coherencia interna -->
+        <div class="mb-5">
+            <div class="question-title">23. ¿Cómo percibes la coherencia interna entre comida, personas, interfaz y composición?</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img3_coherencia" value="muy"> Muy coherente</label>
+                <label class="radio-label"><input type="radio" name="img3_coherencia" value="media"> Medianamente coherente</label>
+                <label class="radio-label"><input type="radio" name="img3_coherencia" value="poco"> Poco coherente</label>
+                <label class="radio-label"><input type="radio" name="img3_coherencia" value="nada"> Nada coherente</label>
+            </div>
+        </div>
+
+        <!-- 24. Mejora -->
+        <div class="mb-2">
+            <div class="question-title">24. ¿Qué ajuste mejoraría más el impacto semiótico como anuncio?</div>
+            <div class="option-grid">
+                <label class="radio-label"><input type="radio" name="img3_mejora" value="acciones"> Especificar acciones más claras de cada persona (brindar, fotografiar)</label>
+                <label class="radio-label"><input type="radio" name="img3_mejora" value="reducir_mesa"> Reducir tamaño de la mesa–post para mostrar más contexto</label>
+                <label class="radio-label"><input type="radio" name="img3_mejora" value="quitar_iconos"> Quitar los íconos de interacción y dejar solo el logo</label>
+                <label class="radio-label"><input type="radio" name="img3_mejora" value="texto_barra"> Agregar texto publicitario dentro de la “barra inferior”</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- BLOQUE 4 – Síntesis abierta -->
+    <div class="card p-5 mb-6">
+        <div class="block-badge">📝 Bloque 4 · Síntesis abierta</div>
+        <div class="question-title">25. Pregunta abierta (obligatoria)</div>
+        <p class="text-sm text-slate-600 mb-3">“A partir de tus respuestas anteriores, explica brevemente cuál de las tres imágenes consideras semióticamente más eficaz como pieza publicitaria y por qué. Menciona al menos dos aspectos: público, signos, significado, coherencia o mejoras.”</p>
+        <textarea id="sintesis" rows="6" class="w-full border border-gray-200 rounded-xl p-3 text-sm focus:ring-2 focus:ring-amber-200 outline-none" placeholder="Escribe aquí tu análisis... (200–300 palabras)"></textarea>
+    </div>
+
+    <!-- BOTONES DE ACCIÓN: resumen, PDF y correo -->
+    <div class="flex flex-wrap gap-3 justify-center items-center mb-6">
+        <!-- Botón original: resumen para NotebookLM -->
+        <button id="generarBtn" class="bg-amber-600 hover:bg-amber-700 text-white font-medium py-3 px-5 rounded-xl shadow-md transition flex items-center gap-2">
+            <span>📋 Resumen para NotebookLM</span>
+        </button>
+
+        <!-- Generar PDF -->
+        <button id="pdfBtn" class="bg-emerald-700 hover:bg-emerald-800 text-white font-medium py-3 px-5 rounded-xl shadow-md transition flex items-center gap-2">
+            <span>📄 Generar PDF</span>
+        </button>
+
+        <!-- Enviar al docente (abre correo) -->
+        <button id="correoBtn" class="bg-blue-800 hover:bg-blue-900 text-white font-medium py-3 px-5 rounded-xl shadow-md transition flex items-center gap-2">
+            <span>✉️ Enviar al docente</span>
+        </button>
+    </div>
+
+    <!-- Área de resumen (se muestra al hacer clic en el primer botón) -->
+    <div id="resumenContainer" class="card p-5 mb-8 hidden">
+        <div class="flex justify-between items-center mb-3">
+            <h3 class="font-semibold text-slate-800">📌 Resumen listo para NotebookLM</h3>
+            <button id="copiarBtn" class="text-sm bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded-full">📋 Copiar</button>
+        </div>
+        <textarea id="resumenTexto" class="w-full bg-slate-50 p-3 rounded-lg text-sm font-mono border-none outline-none" rows="12" readonly></textarea>
+        <p class="text-xs text-slate-400 mt-2">Copia este texto y pégalo como fuente en NotebookLM. Luego pide tendencias, ideas fuerza y diseña tu infografía.</p>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center text-xs text-slate-400 pb-4">Actividad 1 · Semana 4 · Análisis semiótico</div>
+</div>
+
+<script>
+    (function() {
+        // ---------- FUNCIONES DE RECOLECCIÓN (compartidas) ----------
+        function obtenerValorRadio(name) {
+            const radio = document.querySelector(`input[name="${name}"]:checked`);
+            return radio ? radio.value : '[no seleccionado]';
+        }
+
+        function obtenerValoresCheckbox(name) {
+            const checks = document.querySelectorAll(`input[name="${name}"]:checked`);
+            return Array.from(checks).map(c => c.value).join(', ') || '[ninguno]';
+        }
+
+        // Genera un string con TODAS las respuestas (formato claro)
+        function generarResumen() {
+            const nombre = document.getElementById('nombre').value.trim() || '[no ingresado]';
+            const codigo = document.getElementById('codigo').value.trim() || '[no ingresado]';
+            const grupo = document.getElementById('grupo').value.trim() || '[no ingresado]';
+
+            // Imagen 1
+            const img1_publico = obtenerValorRadio('img1_publico');
+            const img1_rasgo = obtenerValoresCheckbox('img1_rasgo');
+            const img1_signo_marca = obtenerValorRadio('img1_signo_marca');
+            const img1_paleta = obtenerValorRadio('img1_paleta');
+            const img1_mensaje = obtenerValorRadio('img1_mensaje');
+            const img1_coherencia = obtenerValorRadio('img1_coherencia');
+            const img1_mejora = obtenerValorRadio('img1_mejora');
+
+            // Imagen 2
+            const img2_publico = obtenerValorRadio('img2_publico');
+            const img2_refuerzo = obtenerValoresCheckbox('img2_refuerzo');
+            const img2_signo = obtenerValorRadio('img2_signo');
+            const img2_sugiere = obtenerValorRadio('img2_sugiere');
+            const img2_relato = obtenerValorRadio('img2_relato');
+            const img2_coherencia = obtenerValorRadio('img2_coherencia');
+            const img2_mejora = obtenerValorRadio('img2_mejora');
+
+            // Imagen 3
+            const img3_publico = obtenerValorRadio('img3_publico');
+            const img3_refuerzo = obtenerValoresCheckbox('img3_refuerzo');
+            const img3_interfaz = obtenerValorRadio('img3_interfaz');
+            const img3_claridad = obtenerValorRadio('img3_claridad');
+            const img3_idea = obtenerValorRadio('img3_idea');
+            const img3_coherencia = obtenerValorRadio('img3_coherencia');
+            const img3_mejora = obtenerValorRadio('img3_mejora');
+
+            const sintesis = document.getElementById('sintesis').value.trim() || '[no redactado]';
+
+            const resumen = `
+============================================================
+RESPUESTAS FORMULARIO ANÁLISIS SEMIÓTICO (para NotebookLM)
+============================================================
+
+[ DATOS GENERALES ]
+• Nombre: ${nombre}
+• Código: ${codigo}
+• Grupo/sección: ${grupo}
+
+[ IMAGEN 1 – STARBUCKS ]
+4. Público etario: ${img1_publico}
+5. Rasgos visuales: ${img1_rasgo}
+6. Signo de marca principal: ${img1_signo_marca}
+7. Paleta cromática: ${img1_paleta}
+8. Mensaje de marca: ${img1_mensaje}
+9. Coherencia percibida: ${img1_coherencia}
+10. Mejora propuesta: ${img1_mejora}
+
+[ IMAGEN 2 – PIZZA HUT ]
+11. Público: ${img2_publico}
+12. Elementos que refuerzan: ${img2_refuerzo}
+13. Porción como signo: ${img2_signo}
+14. Espacio + ciencia ficción sugiere: ${img2_sugiere}
+15. Relato de marca: ${img2_relato}
+16. Coherencia con Pizza Hut: ${img2_coherencia}
+17. Mejora útil: ${img2_mejora}
+
+[ IMAGEN 3 – MCDONALD'S ]
+18. Perfil redes: ${img3_publico}
+19. Aspectos visuales que refuerzan: ${img3_refuerzo}
+20. Mesa como interfaz: ${img3_interfaz}
+21. Claridad de marca: ${img3_claridad}
+22. Idea central McDonald’s: ${img3_idea}
+23. Coherencia interna: ${img3_coherencia}
+24. Mejora semiótica: ${img3_mejora}
+
+[ SÍNTESIS ABIERTA (pregunta 25) ]
+${sintesis}
+
+============================================================
+Fin del resumen.
+            `;
+            return resumen;
+        }
+
+        // ---------- ELEMENTOS Y EVENTOS ----------
+        const generarBtn = document.getElementById('generarBtn');
+        const resumenContainer = document.getElementById('resumenContainer');
+        const resumenTexto = document.getElementById('resumenTexto');
+        const copiarBtn = document.getElementById('copiarBtn');
+        const pdfBtn = document.getElementById('pdfBtn');
+        const correoBtn = document.getElementById('correoBtn');
+
+        // Botón "Resumen para NotebookLM"
+        generarBtn.addEventListener('click', () => {
+            const resumen = generarResumen();
+            resumenTexto.value = resumen;
+            resumenContainer.classList.remove('hidden');
+        });
+
+        copiarBtn.addEventListener('click', () => {
+            resumenTexto.select();
+            document.execCommand('copy');
+            alert('Resumen copiado al portapapeles');
+        });
+
+        // Botón "Generar PDF"
+        pdfBtn.addEventListener('click', function() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            const resumen = generarResumen();
+
+            doc.setFontSize(14);
+            doc.setTextColor(30, 58, 95);
+            doc.text('Análisis Semiótico - Actividad 1', 105, 15, { align: 'center' });
+            doc.setFontSize(9);
+            doc.setTextColor(80, 80, 80);
+            doc.text('Generado desde formulario interactivo', 105, 22, { align: 'center' });
+
+            const lineas = doc.splitTextToSize(resumen, 180);
+            let y = 30;
+            doc.setFontSize(8);
+            doc.setTextColor(20, 20, 20);
+            for (let i = 0; i < lineas.length; i++) {
+                if (y > 280) {
+                    doc.addPage();
+                    y = 20;
+                    doc.setFontSize(8);
+                }
+                doc.text(lineas[i], 15, y);
+                y += 4.5;
+            }
+            doc.save('analisis_semiotico.pdf');
+        });
+
+        // Botón "Enviar al docente" (mailto)
+        correoBtn.addEventListener('click', function() {
+            const nombre = document.getElementById('nombre').value.trim() || 'Estudiante';
+            const grupo = document.getElementById('grupo').value.trim() || 'grupo';
+            const asunto = encodeURIComponent(`Análisis semiótico - ${nombre} - ${grupo}`);
+            const cuerpo = encodeURIComponent(
+`Hola, adjunto el análisis de las tres imágenes (Starbucks, Pizza Hut, McDonald's) según la actividad 1.
+
+El archivo PDF con todas las respuestas debe adjuntarse manualmente.
+
+Saludos,
+${nombre}`
+            );
+            window.location.href = `mailto:c12139@utp.edu.pe?subject=${asunto}&body=${cuerpo}`;
+        });
+
+    })();
+</script>
+
+</body>
+</html>
